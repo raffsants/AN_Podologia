@@ -1,6 +1,6 @@
 ---
 deployment:
   tasks:
-    - export DEPLOYPATH=/home1/simplifica/public_html/grupo/ads2025/vonavega/
+    - export DEPLOYPATH=/home1/simplifica/public_html/ananery/
     - /bin/mkdir -p "$DEPLOYPATH"
     - /usr/bin/rsync -av --exclude='.git' --exclude='.cpanel.yml' --exclude='*.sql' --exclude='.env*' ./ "$DEPLOYPATH"

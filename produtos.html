@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="estrutura.css">
+    <link rel="icon" href="imagens/analogopng.png">
+    <title>Produtos e Serviços - Ana Nery Podologia</title>
+    
+    <!-- AdminLTE CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/css/adminlte.min.css" media="print" onload="this.media='all'">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" media="print" onload="this.media='all'">
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet" media="print" onload="this.media='all'">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="hold-transition layout-top-nav">
+    <div class="wrapper">
+        <!-- Header -->
+        <nav class="main-header navbar navbar-expand-lg navbar-light">
+            <div class="container">
+                <!-- Logo agora leva para página inicial -->
+                <a href="index.html" class="navbar-brand">
+                    <img src="imagens/analogopng.png" alt="Ana Nery Podologia" class="brand-image">
+                </a>
+
+                <button class="navbar-toggler" type="button" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="navbarNav" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <!-- Mudado de "Home" para "Início" e adicionado link funcional -->
+                            <a class="nav-link" href="index.html">Início</a>
+                        </li>
+                        <li class="nav-item">
+                            <!-- Link para produtos com scroll suave para topo se já estiver na página -->
+                            <a class="nav-link active" href="#top">Produtos e Serviços</a>
+                        </li>
+                        <li class="nav-item">
+                            <!-- Adicionado link funcional para empresa -->
+                            <a class="nav-link" href="empresa.html">Empresa</a>
+                        </li>
+                        <li class="nav-item">
+                            <!-- Adicionado link funcional para contato -->
+                            <a class="nav-link" href="contato.html">Contato</a>
+                        </li>
+                        <li class="nav-item"><a class="nav-link nav-agenda" href="agendamentos.html">Agendamentos</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <div class="content-wrapper" style="margin-left: 0; padding-top: 140px;" id="top">
+            
+            <!-- Services Section -->
+            <section class="content-section py-5">
+                <div class="container">
+                    <div class="text-center mb-5">
+                        <h2 class="section-title">Tratamentos, Prevenções e Soluções!</h2>
+                    </div>
+                    
+                    <div class="row">
+                        <!-- Service 1: Unhas encravadas -->
+                        <div class="col-lg-4 col-md-6 mb-4">
+                            <div class="service-card">
+                                <div class="service-image">
+                                    <img src="imagens/unhaencravada.webp" alt="Unhas encravadas" class="img-fluid">
+                                    <div class="service-overlay"></div>
+                                </div>
+                                <div class="service-content">
+                                    <h4 class="service-title">Unhas encravadas</h4>
+                                    <p class="service-description">Uma unha encravada, também chamada de onicocriptose, ocorre quando a borda da unha cresce na pele ao redor do dedo, causando inflamação, dor e, em alguns casos, infeção.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Service 2: Podogeriatria -->
+                        <div class="col-lg-4 col-md-6 mb-4">
+                            <div class="service-card">
+                                <div class="service-image">
+                                    <img src="imagens/podogeriatria.webp" alt="Podogeriatria" class="img-fluid">
+                                    <div class="service-overlay"></div>
+                                </div>
+                                <div class="service-content">
+                                    <h4 class="service-title">Podogeriatria</h4>
+                                    <p class="service-description">Podogeriatria é a área da podologia que se dedica aos cuidados com os pés de idosos, visando prevenir e tratar problemas específicos dessa faixa etária</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Service 3: Fissuras -->
+                        <div class="col-lg-4 col-md-6 mb-4">
+                            <div class="service-card">
+                                <div class="service-image">
+                                    <img src="imagens/fissuraspés.jpg" alt="Fissuras" class="img-fluid">
+                                    <div class="service-overlay"></div>
+                                </div>
+                                <div class="service-content">
+                                    <h4 class="service-title">Fissuras</h4>
+                                    <p class="service-description">Fissuras nos pés, também conhecidas como rachaduras nos calcanhares, são fissuras na pele causadas pelo ressecamento excessivo, acúmulo de pele morta e pressão na região</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Service 4: Verrugas plantares -->
+                        <div class="col-lg-4 col-md-6 mb-4">
+                            <div class="service-card">
+                                <div class="service-image">
+                                    <img src="imagens/verrugas-hpv.jpg" alt="Verrugas plantares" class="img-fluid">
+                                    <div class="service-overlay"></div>
+                                </div>
+                                <div class="service-content">
+                                    <h4 class="service-title">Verrugas plantares</h4>
+                                    <p class="service-description">As verrugas plantares, também conhecidas como olho de peixe, são lesões cutâneas causadas pelo papilomavírus humano (HPV) na sola dos pés</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Service 5: Órteses para unhas -->
+                        <div class="col-lg-4 col-md-6 mb-4">
+                            <div class="service-card">
+                                <div class="service-image">
+                                    <img src="imagens/ortese.webp" alt="Órteses para unhas" class="img-fluid">
+                                    <div class="service-overlay"></div>
+                                </div>
+                                <div class="service-content">
+                                    <h4 class="service-title">Órteses para unhas</h4>
+                                    <p class="service-description">Também conhecido como "aparelho para unha", as órteses agem com eficiência na correção do padrão ortostático das unhas, dimensionando-as para um ótimo formato, evitando a curto e longo prazo o re-encravamento</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Service 6: Podopediatria -->
+                        <div class="col-lg-4 col-md-6 mb-4">
+                            <div class="service-card">
+                                <div class="service-image">
+                                    <img src="imagens/podopediatria.jpg" alt="Podopediatria" class="img-fluid">
+                                    <div class="service-overlay"></div>
+                                </div>
+                                <div class="service-content">
+                                    <h4 class="service-title">Podopediatria</h4>
+                                    <p class="service-description">Podopediatria, também conhecida como podologia infantil, é a área da podologia que se dedica ao cuidado e tratamento dos pés de crianças de 0 a 12 anos. O objetivo principal é assegurar o desenvolvimento saudável dos pés, prevenindo problemas futuros e garantindo o bem-estar infantil</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Before and After Section -->
+            <section class="before-after-section py-5">
+                <div class="container">
+                    <div class="text-center mb-5">
+                        <h2 class="section-title">Tratamentos já realizados aqui</h2>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-lg-6 col-md-6 mb-4">
+                            <div class="before-after-card">
+                                <img src="imagens/antes_depois1.png" alt="Antes e depois - Tratamento 1" class="img-fluid">
+                            </div>
+                        </div>
+                        <div class="col-lg-6 col-md-6 mb-4">
+                            <div class="before-after-card">
+                                <img src="imagens/antes_depois2.png" alt="Antes e depois - Tratamento 2" class="img-fluid">
+                            </div>
+                        </div>
+                        <div class="col-lg-6 col-md-6 mb-4">
+                            <div class="before-after-card">
+                                <img src="imagens/antes_depois3.png" alt="Antes e depois - Tratamento 3" class="img-fluid">
+                            </div>
+                        </div>
+                        <div class="col-lg-6 col-md-6 mb-4">
+                            <div class="before-after-card">
+                                <img src="imagens/antes_depois4.png" alt="Antes e depois - Tratamento 4" class="img-fluid">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Equipment Section -->
+            <section class="equipment-section py-5">
+                <div class="container">
+                    <div class="text-center mb-5">
+                        <h2 class="section-title">Equipamentos e produtos</h2>
+                        <p class="equipment-subtitle">Utilizamos o que há de melhor no mercado para proporcionar-lhes os melhores resultados</p>
+                    </div>
+                    
+                    <div class="brands-carousel">
+                        <div class="brands-track">
+                            <div class="brand-item">
+                                <img src="imagens/logodmc.png" alt="DMC" class="brand-logo">
+                            </div>
+                            <div class="brand-item">
+                                <img src="imagens/logodecreina.webp" alt="Decreina" class="brand-logo">
+                            </div>
+                            <div class="brand-item">
+                                <img src="imagens/logotima.png" alt="TIMA" class="brand-logo">
+                            </div>
+                            <div class="brand-item">
+                                <img src="imagens/logohmulti.webp" alt="HMulti" class="brand-logo">
+                            </div>
+                            <div class="brand-item">
+                                <img src="imagens/logoibramed.png" alt="IBRAMED" class="brand-logo">
+                            </div>
+                            <div class="brand-item">
+                                <img src="imagens/logobeltec.png" alt="BELTEC" class="brand-logo">
+                            </div>
+                            <div class="brand-item">
+                                <img src="imagens/logohomeopast.webp" alt="Homeopast" class="brand-logo">
+                            </div>
+                            <div class="brand-item">
+                                <img src="imagens/Logobayer.png" alt="Bayer" class="brand-logo">
+                            </div>
+                            <!-- Duplicate for seamless loop -->
+                            <div class="brand-item">
+                                <img src="imagens/logodmc.png" alt="DMC" class="brand-logo">
+                            </div>
+                            <div class="brand-item">
+                                <img src="imagens/logodecreina.webp" alt="Decreina" class="brand-logo">
+                            </div>
+                            <div class="brand-item">
+                                <img src="imagens/logotima.png" alt="TIMA" class="brand-logo">
+                            </div>
+                            <div class="brand-item">
+                                <img src="imagens/logohmulti.webp" alt="HMulti" class="brand-logo">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Pricing Section -->
+            <section class="pricing-section py-5">
+                <div class="container">
+                    <div class="text-center">
+                        <h2 class="section-title">Preços</h2>
+                        <p class="pricing-text">Os tratamentos de podologia têm valores a partir de R$150,00. Porém, é necessário realizar uma avaliação prévia em nossa clínica para identificar as necessidades específicas e informar o valor exato do procedimento.</p>
+                        <a class="botao-consulta" href="agendamentos.html">Agendar avaliação</a>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Footer -->
+        <footer class="main-footer">
+            <div class="container text-center">
+                <div class="social-links">
+                    <a href="https://www.instagram.com/ananerypodologa/" target="_blank" rel="noopener noreferrer" class="social-link">
+                        <img src="imagens/instagramlogo.png" alt="Instagram" class="social-icon">
+                    </a>
+                </div>
+                <div class="footer-text">
+                            <p class="acesso-clinica"><a href="agendamentos.html#clinica">Área da clínica</a></p>
+                    <p>&copy; copyright 2026 Ana Nery Podologia - All Rights Reserved</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script defer src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/js/adminlte.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#558b2f"><title>Agendamentos | Ana Nery Podologia</title>
+  <link rel="icon" href="imagens/analogopng.png">
+  <link rel="stylesheet" href="estrutura.css"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="agenda.css">
+</head>
+<body class="pagina-agenda">
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden"><defs>
+<symbol id="calendario" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M7.5 3v5M16.5 3v5M3.5 10.5h17M8 14h2M13 14h2M8 17h2"/></symbol>
+<symbol id="relogio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="pessoa" viewBox="0 0 24 24"><circle cx="12" cy="7.7" r="3.5"/><path d="M5 20v-1.4a7 6 0 0 1 14 0V20Z"/></symbol>
+<symbol id="local" viewBox="0 0 24 24"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2"/></symbol>
+<symbol id="seta" viewBox="0 0 24 24"><path d="M4.5 12h14m-5.5-5.5 5.5 5.5-5.5 5.5"/></symbol>
+<symbol id="esquerda" viewBox="0 0 24 24"><path d="m14 5-7 7 7 7"/></symbol>
+<symbol id="direita" viewBox="0 0 24 24"><path d="m10 5 7 7-7 7"/></symbol>
+<symbol id="cadeado" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14.5v2"/></symbol>
+<symbol id="lista" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.2M4 12h.2M4 18h.2"/></symbol>
+<symbol id="mais" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5 5.5-6"/></symbol>
+<symbol id="folha" viewBox="0 0 24 24"><path d="M20 3C9 3 4 7 4 13a6 6 0 0 0 6 6c6 0 10-6 10-16ZM4 21l11-12"/></symbol>
+<symbol id="filtro" viewBox="0 0 24 24"><path d="M3 7h5m4 0h9M3 17h10m4 0h4"/><circle cx="10" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></symbol>
+</defs></svg>
+
+<a class="pular" href="#principal">Ir ao conteúdo</a>
+<nav class="main-header navbar navbar-expand-lg" aria-label="Navegação principal"><div class="container">
+  <a href="index.html" class="navbar-brand"><img src="imagens/analogopng.png" alt="Ana Nery Podologia • início" class="brand-image"></a>
+  <button type="button" class="navbar-toggler" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="menu-site"><span class="navbar-toggler-icon"></span></button>
+  <div id="menu-site" class="collapse navbar-collapse"><ul class="navbar-nav"><li class="nav-item"><a class="nav-link" href="index.html">Início</a></li><li class="nav-item"><a class="nav-link" href="produtos.html">Produtos e Serviços</a></li><li class="nav-item"><a class="nav-link" href="empresa.html">Empresa</a></li><li class="nav-item"><a class="nav-link" href="contato.html">Contato</a></li><li class="nav-item"><a class="nav-link" id="menu-agenda" href="#paciente" aria-current="page">Agendamentos</a></li></ul></div>
+</div></nav>
+<main id="principal" tabindex="-1">
+  <div class="cab-agenda"><div class="limite cab-interno">
+    <nav aria-label="Caminho da página" class="caminho"><a href="index.html">Início</a><span aria-hidden="true">/</span><span id="caminho-agenda">Agendamentos</span></nav>
+    <h1 id="titulo-pagina">Agendamentos</h1><p id="intro-pagina">Escolha um horário com a podóloga ou acompanhe suas consultas.</p>
+  </div></div>
+  <div class="limite corpo-agenda">
+    <noscript>Ative o JavaScript para usar a agenda.</noscript>
+    <div id="aviso-demo" class="aviso-demo" hidden><svg class="ico" aria-hidden="true"><use href="#folha"></use></svg> <span id="tipo-armazenamento">Demonstração acadêmica. Use apenas dados fictícios.</span></div>
+    <div id="falha-banco" class="cartao" hidden>
+      <h2>Conexão com a agenda</h2>
+      <p>Abra a página pelo endereço do site na hospedagem com PHP e MySQL.</p>
+      <button class="btn-verde" id="reconectar" type="button">Tentar novamente</button>
+    </div>
+    <div id="aviso" class="aviso" role="status" aria-live="polite" hidden></div>
+    
+<div id="vista-paciente" hidden>
+<nav class="abas" aria-label="Opções do paciente">
+  <button id="aba-agendar" class="aba" aria-pressed="true"><svg class="ico" aria-hidden="true"><use href="#calendario"></use></svg> Agendar consulta</button>
+  <button id="aba-minhas" class="aba" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#lista"></use></svg> Meus agendamentos</button>
+</nav>
+<section id="confirmacao" class="sucesso" aria-labelledby="titulo-recibo" tabindex="-1" hidden>
+  <div class="titulo-icone"><svg class="ico" aria-hidden="true"><use href="#check"></use></svg> <h2 id="titulo-recibo">Solicitação registrada</h2></div>
+  <p id="resumo-recibo"></p><div id="chave-recibo" hidden><p>Guarde seu código pessoal. Ele permite acompanhar, remarcar ou cancelar suas consultas.</p>
+  <div class="linha-acoes"><code id="novo-codigo"></code><button id="copiar-codigo" type="button" class="btn-leve">Copiar código</button></div></div>
+  <button id="ver-recibo" type="button" class="btn-verde">Ver meus agendamentos <svg class="ico" aria-hidden="true"><use href="#seta"></use></svg></button>
+</section>
+<section id="painel-agendar" aria-label="Agendar consulta">
+  <div id="modo-remarcar" class="aviso" hidden><strong>Remarcar consulta</strong><p id="origem-remarcar"></p><button type="button" class="btn-leve" id="sair-remarcar">Manter horário atual</button></div>
+  <div class="grade-agenda">
+    <div class="cartao">
+      <div class="linha-titulo"><span class="icone-titulo"><svg class="ico" aria-hidden="true"><use href="#calendario"></use></svg></span><div><p class="rotulo">Passo 1 de 2</p><h2>Escolha um horário</h2></div></div>
+      <div class="campos dois">
+        <label>Ver datas a partir de<input id="dia-publico" type="date" required></label>
+        <label>Profissional<select id="prof-publico"><option value="">Todas as profissionais</option></select></label>
+      </div>
+      <div id="dias-publicos" class="dias" aria-label="Datas para agendar"></div>
+      <h3 id="data-extenso" class="subtitulo">Horários disponíveis</h3>
+      <div id="lista-horarios" class="horarios" aria-live="polite"><p class="vazio">Carregando horários…</p></div>
+      <p class="nota-fuso"><svg class="ico" aria-hidden="true"><use href="#relogio"></use></svg> Horários de Guarulhos, São Paulo.</p>
+    </div>
+    <div class="cartao">
+      <div class="linha-titulo"><span class="icone-titulo"><svg class="ico" aria-hidden="true"><use href="#pessoa"></use></svg></span><div><p class="rotulo">Passo 2 de 2</p><h2 id="titulo-dados">Dados da consulta</h2></div></div>
+      <p id="resumo-escolha" class="resumo-escolha">Selecione um horário ao lado para continuar.</p>
+      <form id="form-reserva" class="campos">
+        <label id="grupo-servico">Serviço<select id="servico" required><option value="">Selecione o serviço</option></select></label>
+        <div id="dados-novos" class="campos">
+          <label>Nome do paciente<input id="nome-publico" autocomplete="name" required minlength="2" maxlength="100" placeholder="Nome e sobrenome"></label>
+          <label>Telefone com DDD<input id="telefone-publico" type="tel" autocomplete="tel" required maxlength="22" placeholder="(11) 99999-0000"></label>
+          <button class="link-botao" id="ja-paciente" type="button">Já tenho um código de acesso</button>
+        </div>
+        <p id="paciente-ativo" class="texto-apoio" hidden></p>
+        <button id="reservar" type="submit" class="btn-verde largo" disabled>Solicitar agendamento <svg class="ico" aria-hidden="true"><use href="#seta"></use></svg></button>
+      </form>
+    </div>
+  </div>
+  <aside class="faixa-local"><svg class="ico" aria-hidden="true"><use href="#local"></use></svg> <div><strong>Ana Nery Podologia</strong><span>Av. Santa Ifigênia, 460 · Vila Paraíso, Guarulhos</span></div><a href="contato.html">Ver contato</a></aside>
+</section>
+<section id="painel-minhas" hidden>
+  <div id="entrar-paciente" class="cartao compacto"><div class="linha-titulo"><span class="icone-titulo"><svg class="ico" aria-hidden="true"><use href="#cadeado"></use></svg></span><div><p class="rotulo">Área do paciente</p><h2>Acesse suas consultas</h2></div></div>
+  <p>Use o código recebido no primeiro agendamento ou no cadastro feito pela clínica.</p>
+  <form id="form-codigo" class="campos"><label>Código de acesso<input id="codigo-paciente" type="password" autocomplete="off" autocapitalize="characters" maxlength="40" required></label>
+  <button type="submit" class="btn-verde">Consultar agendamentos <svg class="ico" aria-hidden="true"><use href="#seta"></use></svg></button></form><p class="texto-apoio">Perdeu o código? <a href="contato.html">Fale com a clínica.</a></p></div>
+  <div id="consultas-paciente" class="cartao" hidden><div class="barra-titulo"><div><p class="rotulo">Área do paciente</p><h2>Meus agendamentos</h2><p id="nome-sessao"></p></div>
+    <div class="linha-acoes"><button id="outra-reserva" class="btn-verde">Nova consulta</button><button id="sair-paciente" class="btn-leve">Sair</button></div></div>
+    <h3 class="subtitulo">Próximas consultas</h3><div id="consultas-futuras"></div>
+    <details class="historico"><summary>Histórico e cancelamentos</summary><div id="consultas-passadas"></div></details>
+  </div>
+</section>
+</div>
+<div id="vista-clinica" hidden>
+<section id="login" class="cartao compacto" hidden><div class="linha-titulo"><span class="icone-titulo"><svg class="ico" aria-hidden="true"><use href="#cadeado"></use></svg></span><div><p class="rotulo">Acesso da clínica</p><h2 id="titulo-login">Entrar no painel</h2></div></div>
+  <p id="instrucao-login">Use a senha da clínica.</p>
+  <form id="form-login" class="campos"><label>Senha da clínica<input id="senha" type="password" autocomplete="current-password" maxlength="200" required></label>
+  <label id="grupo-repetir" hidden>Repita a senha<input id="repetir-senha" type="password" autocomplete="new-password" maxlength="200"></label>
+  <button class="btn-verde" id="enviar-login" type="submit">Entrar no painel <svg class="ico" aria-hidden="true"><use href="#seta"></use></svg></button></form>
+</section>
+<div id="area-admin" hidden>
+  <div class="barra-secao"><nav class="abas" aria-label="Seções do painel">
+    <button id="aba-agenda" class="aba" aria-pressed="true"><svg class="ico" aria-hidden="true"><use href="#calendario"></use></svg> Agenda</button>
+    <button id="aba-pacientes" class="aba" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#pessoa"></use></svg> Pacientes</button></nav>
+    <button id="sair-admin" class="link-botao">Sair do painel</button></div>
+  <section id="sec-agenda">
+    <div class="cartao">
+      <div class="barra-titulo"><div><p class="rotulo">Gestão de horários</p><h2>Agenda da clínica</h2></div><button id="novo-horario" class="btn-verde"><svg class="ico" aria-hidden="true"><use href="#mais"></use></svg> Novo horário</button></div>
+      <div class="barra-periodo"><div class="segmento" aria-label="Período de visualização"><button id="visao-dia" aria-pressed="true">Dia</button><button id="visao-semana" aria-pressed="false">Semana</button></div>
+        <div class="navegar-data"><button class="quadrado" id="anterior" aria-label="Período anterior"><svg class="ico" aria-hidden="true"><use href="#esquerda"></use></svg></button>
+          <label class="so-leitor" for="dia-admin">Data da agenda</label><input id="dia-admin" type="date" required>
+          <button class="quadrado" id="proximo" aria-label="Próximo período"><svg class="ico" aria-hidden="true"><use href="#direita"></use></svg></button><button class="btn-leve" id="hoje">Hoje</button></div>
+      </div>
+      <div class="campos filtros">
+        <label>Situação<select id="f-status"><option value="">Todas as situações</option><option value="disponivel">Disponível</option><option value="pendente">Aguardando confirmação</option><option value="confirmado">Confirmado</option><option value="bloqueado">Bloqueado</option><option value="cancelado">Cancelado</option></select></label>
+        <label>Profissional<select id="f-prof"><option value="">Todas as profissionais</option></select></label>
+        <label>Paciente<input id="f-paciente" type="search" placeholder="Nome ou telefone" maxlength="100"></label>
+        <button type="button" id="limpar-filtros" class="link-botao">Limpar filtros</button>
+      </div>
+    </div>
+    <div class="cartao quadro"><div class="barra-titulo"><div><p class="rotulo">Horários e consultas</p><h2 id="titulo-periodo">Agenda do dia</h2></div><span class="texto-apoio" id="total-agenda" aria-live="polite"></span></div>
+      <div id="lista-agenda"></div>
+    </div>
+  </section>
+  <section id="sec-pacientes" class="cartao" hidden>
+    <div class="barra-titulo"><div><p class="rotulo">Cadastro e contato</p><h2>Pacientes</h2></div><button class="btn-verde" id="novo-paciente"><svg class="ico" aria-hidden="true"><use href="#mais"></use></svg> Novo paciente</button></div>
+    <label class="busca-paciente">Buscar paciente<input id="busca-paciente" type="search" placeholder="Nome ou telefone" maxlength="100"></label>
+    <div id="lista-pacientes" aria-live="polite"></div>
+  </section>
+</div>
+</div>
+<dialog id="dialogo" class="dialogo" aria-labelledby="dialogo-titulo"><div class="barra-titulo"><h2 id="dialogo-titulo"></h2><button type="button" class="fechar-dialogo" aria-label="Fechar janela">×</button></div>
+  <div id="dialogo-conteudo"></div></dialog>
+
+  </div>
+</main>
+<footer class="main-footer"><div class="limite rodape-agenda"><div><strong>Ana Nery Podologia</strong><p>© copyright 2026 Ana Nery Podologia</p></div>
+<div class="links-rodape"><a href="contato.html">Contato</a><a id="trocar-area" href="#clinica">Área da clínica</a></div></div></footer>
+<script src="script.js"></script><script src="agenda-banco.js"></script><script src="agenda-comum.js"></script>
+<script src="agendamentos.js"></script><script src="administracao.js"></script><script src="agenda-inicio.js"></script>
+</body></html>

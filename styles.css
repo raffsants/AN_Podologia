@@ -1,0 +1,773 @@
+/* Custom CSS for Ana Nery Podologia */
+
+/* Color Variables */
+:root {
+  --primary-green: #7cb342;
+  --dark-green: #558b2f;
+  --light-green: #aed581;
+  --white: #ffffff;
+  --black: #000000;
+  --gray-light: #f5f5f5;
+  --gray-medium: #cccccc;
+}
+
+/* General Styles */
+body {
+  font-family: "Source Sans Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+    sans-serif;
+  color: var(--black);
+}
+
+/* Header Styles */
+/* Updated header to be transparent at top and white on scroll like reference site */
+.main-header {
+  background-color: transparent !important;
+  border-bottom: none;
+  box-shadow: none;
+  z-index: 1030;
+  padding: 1.2rem 0;
+  transition: all 0.5s ease;
+  min-height: 120px;
+  position: fixed;
+  top: 0;
+  width: 100%;
+}
+
+.main-header.scrolled {
+  background-color: var(--white) !important;
+  border-bottom: 3px solid var(--primary-green);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  padding: 0.8rem 0;
+  min-height: 90px;
+}
+
+.navbar-brand {
+  margin-right: 2rem;
+}
+
+.brand-image {
+  height: 110px!important; /* Increased logo size from 85px to 110px for better visibility */
+  width: auto;
+  transition: all 0.3s ease;
+}
+
+.main-header.scrolled .brand-image {
+  height: 85px; /* Increased scrolled logo size from 65px to 85px to maintain proportion */
+}
+
+.brand-image:hover {
+  transform: scale(1.05);
+}
+
+.navbar-nav {
+  align-items: center;
+}
+
+/* Updated nav links to be white when transparent and black when scrolled */
+.navbar-nav .nav-link {
+  color: var(--white) !important;
+  font-weight: 600;
+  font-size: 1.1rem;
+  padding: 0.8rem 1.5rem !important;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  position: relative;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.main-header.scrolled .navbar-nav .nav-link {
+  color: var(--black) !important;
+  text-shadow: none;
+}
+
+.navbar-nav .nav-link:hover {
+  color: var(--primary-green) !important;
+  transform: translateY(-2px);
+}
+
+.navbar-nav .nav-link::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 3px;
+  bottom: 0;
+  left: 50%;
+  background-color: var(--primary-green);
+  transition: all 0.3s ease;
+  transform: translateX(-50%);
+}
+
+.navbar-nav .nav-link:hover::after {
+  width: 80%;
+}
+
+.navbar-toggler {
+  border: 2px solid var(--white);
+  padding: 0.5rem 0.8rem;
+}
+
+.main-header.scrolled .navbar-toggler {
+  border: 2px solid var(--primary-green);
+}
+
+.navbar-toggler:focus {
+  box-shadow: 0 0 0 0.2rem rgba(124, 179, 66, 0.25);
+}
+
+/* Hero Banner */
+/* Removed margin-top since header is now transparent at top */
+.hero-banner {
+  height: 70vh;
+  background-image: url("imagens/bannerpodo.webp");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  position: relative;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-title {
+  color: var(--white);
+  font-size: 3rem;
+  font-weight: 700;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+  line-height: 1.2;
+}
+
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: 2rem;
+  }
+
+  .hero-banner {
+    height: 60vh;
+  }
+
+  .main-header {
+    padding: 0.8rem 0;
+    min-height: 100px;
+  }
+
+  .main-header.scrolled {
+    min-height: 80px;
+  }
+
+  .brand-image {
+    height: 85px; /* Increased mobile logo size from 65px to 85px */
+  }
+
+  .main-header.scrolled .brand-image {
+    height: 70px; /* Increased mobile scrolled logo size from 55px to 70px */
+  }
+
+  .navbar-nav .nav-link {
+    font-size: 1rem;
+    padding: 0.6rem 1rem !important;
+  }
+
+  .section-title {
+    font-size: 2rem;
+    text-align: center;
+  }
+
+  .section-text {
+    text-align: left;
+  }
+
+  .instagram-title {
+    font-size: 2rem;
+  }
+}
+
+/* Content Sections */
+.content-section {
+  background-color: var(--white);
+}
+
+.section-title {
+  color: var(--dark-green);
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+}
+
+.section-text {
+  color: var(--black);
+  font-size: 1.1rem;
+  line-height: 1.6;
+  text-align: justify;
+}
+
+.podology-emblem {
+  max-width: 300px;
+  height: auto;
+}
+
+/* Instagram Section */
+.instagram-section {
+  background-color: var(--gray-light);
+}
+
+.instagram-title {
+  color: var(--black);
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.instagram-subtitle {
+  color: var(--primary-green);
+  font-size: 1.2rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.instagram-post {
+  background-color: var(--white);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+  height: 250px;
+}
+
+.instagram-post:hover {
+  transform: translateY(-5px);
+}
+
+.instagram-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.instagram-image:hover {
+  transform: scale(1.05);
+}
+
+.post-placeholder {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--gray-medium);
+  background-color: var(--gray-light);
+}
+
+.post-placeholder i {
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Services Section */
+.service-card {
+  background-color: var(--white);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  height: 100%;
+}
+
+.service-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.service-image {
+  position: relative;
+  height: 200px;
+  overflow: hidden;
+}
+
+.service-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.service-card:hover .service-image img {
+  transform: scale(1.1);
+}
+
+.service-content {
+  padding: 1.5rem;
+}
+
+.service-title {
+  color: var(--dark-green);
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.service-description {
+  color: var(--black);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  text-align: justify;
+}
+
+/* Before and After Section */
+.before-after-section {
+  background-color: var(--gray-light);
+}
+
+.before-after-card {
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.before-after-card:hover {
+  transform: translateY(-5px);
+}
+
+.before-after-card img {
+  width: 100%;
+  height: auto;
+  transition: transform 0.3s ease;
+}
+
+.before-after-card:hover img {
+  transform: scale(1.02);
+}
+
+/* Equipment Section */
+.equipment-section {
+  background-color: var(--white);
+}
+
+.equipment-subtitle {
+  color: var(--primary-green);
+  font-size: 1.2rem;
+  font-weight: 500;
+  margin-bottom: 3rem;
+}
+
+/* Brands Carousel */
+.brands-carousel {
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+}
+
+.brands-track {
+  display: flex;
+  animation: scroll 20s linear infinite;
+  width: calc(200px * 12); /* 8 original + 4 duplicates */
+}
+
+.brand-item {
+  flex: 0 0 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.brand-logo {
+  max-width: 120px;
+  max-height: 80px;
+  width: auto;
+  height: auto;
+  filter: grayscale(100%) opacity(0.7);
+  transition: all 0.3s ease;
+}
+
+.brand-logo:hover {
+  filter: grayscale(0%) opacity(1);
+  transform: scale(1.1);
+}
+
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(calc(-200px * 8));
+  }
+}
+
+/* Pause animation on hover */
+.brands-carousel:hover .brands-track {
+  animation-play-state: paused;
+}
+
+/* Pricing Section */
+.pricing-section {
+  background-color: var(--gray-light);
+}
+
+.pricing-text {
+  color: var(--black);
+  font-size: 1.1rem;
+  line-height: 1.6;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* Empresa Page Styles */
+.differential-icon,
+.professional-icon {
+  transition: transform 0.3s ease;
+}
+
+.differential-icon:hover,
+.professional-icon:hover {
+  transform: scale(1.1);
+}
+
+/* Testimonials Carousel */
+.carousel-item img {
+  max-height: 400px;
+  width: auto;
+  margin: 0 auto;
+}
+
+.carousel-control-prev,
+.carousel-control-next {
+  width: 5%;
+  color: var(--primary-green);
+}
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+  background-color: var(--primary-green);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+}
+
+.carousel-control-prev:hover,
+.carousel-control-next:hover {
+  color: var(--dark-green);
+}
+
+/* Professional section image */
+.professional-section img {
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Mobile responsiveness for empresa page */
+@media (max-width: 768px) {
+  .differential-icon,
+  .professional-icon {
+    width: 40px !important;
+    height: 40px !important;
+  }
+
+  .carousel-item img {
+    max-height: 300px;
+  }
+
+  .carousel-control-prev,
+  .carousel-control-next {
+    width: 10%;
+  }
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  .service-image {
+    height: 180px;
+  }
+
+  .service-content {
+    padding: 1rem;
+  }
+
+  .service-title {
+    font-size: 1.2rem;
+  }
+
+  .service-description {
+    font-size: 0.9rem;
+  }
+
+  .brands-track {
+    animation-duration: 15s;
+  }
+
+  .brand-item {
+    flex: 0 0 150px;
+  }
+
+  .brand-logo {
+    max-width: 100px;
+    max-height: 60px;
+  }
+
+  .pricing-text {
+    font-size: 1rem;
+    text-align: left;
+  }
+}
+
+/* Buttons */
+.btn-load-more {
+  background-color: var(--primary-green);
+  color: var(--white);
+  border: none;
+  padding: 12px 30px;
+  border-radius: 25px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.btn-load-more:hover {
+  background-color: var(--dark-green);
+  color: var(--white);
+  transform: translateY(-2px);
+}
+
+.btn-follow {
+  background-color: #e4405f;
+  color: var(--white);
+  border: none;
+  padding: 12px 30px;
+  border-radius: 25px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.btn-follow:hover {
+  background-color: #c13584;
+  color: var(--white);
+  text-decoration: none;
+  transform: translateY(-2px);
+}
+
+/* Footer */
+.main-footer {
+  background-color: var(--white);
+  border-top: 2px solid var(--primary-green);
+  padding: 2rem 0;
+  margin-left: 0 !important;
+}
+
+.social-links {
+  margin-bottom: 1rem;
+}
+
+.social-link {
+  display: inline-block;
+  margin: 0 10px;
+  transition: transform 0.3s ease;
+}
+
+.social-link:hover {
+  transform: scale(1.1);
+}
+
+.social-icon {
+  width: 30px;
+  height: 30px;
+  filter: grayscale(100%);
+  transition: filter 0.3s ease;
+}
+
+.social-icon:hover {
+  filter: grayscale(0%);
+}
+
+.footer-text p {
+  color: var(--black);
+  margin: 0.25rem 0;
+}
+
+.footer-text p:first-child {
+  font-weight: 500;
+}
+
+.footer-text p:last-child {
+  color: var(--primary-green);
+  font-weight: 500;
+}
+
+/* Smooth Scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Contact Page Styles */
+.contact-section {
+  background-color: var(--gray-light);
+}
+
+.contact-info {
+  padding: 2rem 0;
+}
+
+.contact-item {
+  margin-bottom: 2rem;
+}
+
+.contact-icon {
+  width: 60px;
+  height: 60px;
+  background-color: var(--primary-green);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 1.5rem;
+  flex-shrink: 0;
+}
+
+.contact-icon i {
+  color: var(--white);
+  font-size: 1.5rem;
+}
+
+.contact-details h5 {
+  color: var(--dark-green);
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  font-size: 1.2rem;
+}
+
+.contact-details p {
+  color: var(--black);
+  margin: 0;
+  line-height: 1.5;
+  font-size: 1rem;
+}
+
+.map-container {
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.final-message-section {
+  background-color: var(--white);
+}
+
+.final-message {
+  font-size: 1.3rem;
+  font-weight: 500;
+  margin: 0;
+  font-style: italic;
+}
+
+/* WhatsApp Floating Button */
+.whatsapp-float {
+  position: fixed;
+  width: 60px;
+  height: 60px;
+  bottom: 30px;
+  right: 30px;
+  background-color: #25d366;
+  color: var(--white);
+  border-radius: 50%;
+  text-align: center;
+  font-size: 2rem;
+  box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+  z-index: 1000;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.whatsapp-float:hover {
+  background-color: #128c7e;
+  color: var(--white);
+  transform: scale(1.1);
+  box-shadow: 0 6px 20px rgba(37, 211, 102, 0.6);
+  text-decoration: none;
+}
+
+.whatsapp-float i {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Mobile Responsiveness for Contact Page */
+@media (max-width: 768px) {
+  .contact-icon {
+    width: 50px;
+    height: 50px;
+    margin-right: 1rem;
+  }
+
+  .contact-icon i {
+    font-size: 1.2rem;
+  }
+
+  .contact-details h5 {
+    font-size: 1.1rem;
+  }
+
+  .contact-details p {
+    font-size: 0.95rem;
+  }
+
+  .map-container iframe {
+    height: 300px;
+  }
+
+  .final-message {
+    font-size: 1.1rem;
+  }
+
+  .whatsapp-float {
+    width: 50px;
+    height: 50px;
+    bottom: 20px;
+    right: 20px;
+    font-size: 1.5rem;
+  }
+}
+
+/* Acesso à agenda nas páginas existentes */
+.acesso-clinica a{color:#406728;font-weight:600;text-underline-offset:3px;font-size:.94rem}
+.botao-consulta{display:inline-block;margin-top:1rem;padding:.72rem 1.45rem;border-radius:25px;background:#48722c;color:white;font-weight:650;text-decoration:none;border:1px solid #709a45}
+.botao-consulta:hover,.botao-consulta:focus{background:#365b1e;color:white;text-decoration:none}
+body:not(.pagina-inicial) .main-header{background:var(--white)!important;border-bottom:2px solid var(--primary-green)}
+body:not(.pagina-inicial) .main-header .nav-link{color:#25351f!important;text-shadow:none}
+body:not(.pagina-inicial) .main-header .nav-agenda{color:#456d2d!important}
+.icone-contato-local{width:29px;height:29px;object-fit:contain;filter:brightness(0) invert(1)}
+.map-container iframe{display:block;width:100%;max-width:100%}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #376c26;outline-offset:3px}
+@media(max-width:991px){
+  .main-header .navbar-collapse.show,.main-header .navbar-collapse.collapsing{background:#fff;border-radius:10px;padding:.45rem 0;box-shadow:0 6px 16px #17310d22}
+  .main-header .navbar-collapse.show .nav-link,.main-header .navbar-collapse.collapsing .nav-link{color:#263a20!important;text-shadow:none}
+  .main-header .brand-image{height:72px!important}.main-header{padding:.35rem 0;min-height:80px}
+  .pagina-inicial .main-header:not(.scrolled) .navbar-toggler{color:#fff}
+}
+@media(min-width:992px) and (max-width:1199px){.main-header .navbar-nav .nav-link{padding:.7rem .78rem!important;font-size:.96rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
